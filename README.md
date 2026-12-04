@@ -1,305 +1,91 @@
-<!-- MARKDOWN LINKS & IMAGES -->
-<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
-[contributors-shield]: https://img.shields.io/github/contributors/jetkai/proxy-list?style=flat&logo=github
-[contributors-url]: https://github.com/jetkai/proxy-list/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/jetkai/proxy-list?style=flat&logo=github
-[forks-url]: https://github.com/jetkai/proxy-list/network/members
-[stars-shield]: https://img.shields.io/github/stars/jetkai/proxy-list?style=flat&logo=github
-[stars-url]: https://github.com/jetkai/proxy-list/stargazers
-[issues-shield]: https://img.shields.io/github/issues/jetkai/proxy-list?style=flat&logo=github
-[issues-url]: https://github.com/jetkai/proxy-list/issues
-[license-shield]: https://img.shields.io/github/license/jetkai/proxy-list?style=flat&logo=github
-[license-url]: https://github.com/jetkai/proxy-list/blob/main/LICENSE
-[commit-shield]: https://img.shields.io/github/last-commit/jetkai/proxy-list?style=flat&logo=github
-[commit-url]: https://github.com/jetkai/proxy-list/commits/main
-[commit-activity]: https://img.shields.io/github/commit-activity/w/jetkai/proxy-list?style=flat&logo=github
-[commit-activity-url]: https://github.com/jetkai/proxy-list/commits/main
+# <img src="assets/logo.svg" alt="" width="40" align="top"> proxy-list
 
-# 🎁 SOCKS4/5 & HTTP/S PROXIES // ONLINE + ARCHIVE
+Free HTTP, SOCKS4 and SOCKS5 proxies, re-checked every hour.
 
-[![Commits][commit-shield]][commit-url]
-[![Commits][commit-activity]][commit-activity-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Forks][forks-shield]][forks-url]
-[![Issues][issues-shield]][issues-url]
+Every proxy here was verified minutes before the last commit by [proxy-scraper-checker](https://github.com/monosans/proxy-scraper-checker). To make the list, a proxy had to fetch a real URL in full, so proxies that connect and then stall never appear. Each one comes with its response time, exit IP, network owner and location.
 
-###### [ProxyScraper 1.0](https://github.com/jetkai/proxy-scraper) | `Current` Gathers a list of untested proxies from various sources `(No Setup Required - Exe/Jar Available)`
-###### [ProxyBuilder 2.0](https://github.com/jetkai/proxy-builder-2) | `Current` Tests the proxies to verify they are real proxies & online
-###### [ProxyBuilder 1.0](https://github.com/jetkai/ProxyBuilder) | `Old` Tests the proxies to verify they are real proxies & online
+No signup, no API key, no rate limit: these are plain files served by GitHub.
 
-## 🔗ProxyList Links (Direct URL)
+## Get the list
 
-###### Classic View (IP:Port Only)
+| File                                                                                                    | Contents                                 |
+| ------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| [`proxies/all.txt`](https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/all.txt)         | every proxy, prefixed with `protocol://` |
+| [`proxies/http.txt`](https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt)       | HTTP only                                |
+| [`proxies/socks4.txt`](https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks4.txt)   | SOCKS4 only                              |
+| [`proxies/socks5.txt`](https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt)   | SOCKS5 only                              |
+| [`proxies.json`](https://raw.githubusercontent.com/monosans/proxy-list/main/proxies.json)               | every proxy, with metadata               |
+| [`proxies_pretty.json`](https://raw.githubusercontent.com/monosans/proxy-list/main/proxies_pretty.json) | the same JSON, indented                  |
 
-- _Online Proxies:_
-[**JSON**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/json/proxies.json), [**TXT**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies.txt), [**CSV**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/csv/proxies.csv), [**XML**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/xml/proxies.xml), [**YAML**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/yaml/proxies.yaml)
+Each line is `host:port`, or `username:password@host:port` for a proxy that needs credentials. Only `all.txt` puts `protocol://` in front.
 
-- _Online/Offline Proxies (Archive):_
-[**JSON**](https://raw.githubusercontent.com/jetkai/proxy-list/main/archive/json/proxies.json), [**TXT**](https://raw.githubusercontent.com/jetkai/proxy-list/main/archive/txt/proxies.txt), [**CSV**](https://raw.githubusercontent.com/jetkai/proxy-list/main/archive/csv/proxies.csv), [**XML**](https://raw.githubusercontent.com/jetkai/proxy-list/main/archive/xml/proxies.xml), [**YAML**](https://raw.githubusercontent.com/jetkai/proxy-list/main/archive/yaml/proxies.yaml)
+Every file is sorted fastest first, so the top lines are the best of what worked at the last update. Each update's commit message lists how many proxies of each protocol made it.
 
-###### Basic View (Without Country/Statistics)
+```bash
+# Download the SOCKS5 list
+curl -fsSL https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt -o socks5.txt
 
-- _Online Proxies:_
-[**JSON**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/json/proxies-basic.json), [**CSV**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/csv/proxies-basic.csv), [**XML**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/xml/proxies-basic.xml), [**YAML**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/yaml/proxies-basic.yaml)
+# Send a request through the fastest one
+curl -x "socks5h://$(head -n 1 socks5.txt)" https://example.com
+```
 
-###### Advanced View (With Country/Statistics)
-- _Online Proxies:_
-[**JSON**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/json/proxies-advanced.json), [**CSV**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/csv/proxies-advanced.csv), [**XML**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/xml/proxies-advanced.xml), [**YAML**](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/yaml/proxies-advanced.yaml)
+## What's in the JSON
 
-- _Online/Offline Proxies (Archive):_
-[**JSON**](https://raw.githubusercontent.com/jetkai/proxy-list/main/archive/json/proxies-archive.json), [**CSV**](https://raw.githubusercontent.com/jetkai/proxy-list/main/archive/csv/proxies-archive.csv), [**XML**](https://raw.githubusercontent.com/jetkai/proxy-list/main/archive/xml/proxies-archive.xml), [**YAML**](https://raw.githubusercontent.com/jetkai/proxy-list/main/archive/yaml/proxies-archive.yaml)
+`proxies.json` is an array of objects like this one:
 
-## 📰About This Project & The Proxies
-This repository contains a free list of tested SOCKS4/5 & HTTP/S proxies.
-
-#### ✔️ Free to use & for educational purposes
-#### ✔️ 24/7 hourly updates (Committing since Jul-2021)
-#### ✔️ Supported list formats -> JSON / TXT / CSV / XML / YAML
-#### ✔️ No authentication is required when connecting any of these proxies 
-#### ✔️ Only confirmed working proxies are added to these lists, including the archive
-
-## 👩‍💻Proxy Testing
-
-These proxies are tested every hour against EU/US hosting providers - **see below**, they have been verified to write & read data <**AT THE TIME OF TESTING**>.
-
-**Hosting Provider**|**Country**|**Continent**
-:-----:|:-----:|:-----:
-OVH|France|EU
-Amazon Web Services|United States|NA
-Oracle Cloud|United Kingdom, Japan|EU, AS
-Microsoft Azure|Hong Kong|AS
-
-[Source Code](https://github.com/jetkai/proxy-builder-2/blob/master/src/main/kotlin/pe/proxy/proxybuilder2/net/proxy/tester/ProxyConnect.kt)
-```kotlin
-    //Netty4 Connect Example
-    private fun connect(proxyData : ProxyChannelData) {
-        val endpoint = proxyData.endpointServer ?: return
-        val awaitTime = (if(pause.get()) 30000 else config.connectAwait)
-
-        Bootstrap().group(workerGroup)
-            .channel(NioSocketChannel::class.java)
-            .resolver(NoopAddressResolverGroup.INSTANCE)
-            .option(ChannelOption.AUTO_READ, proxyData.autoRead)
-            .option(ChannelOption.TCP_NODELAY, true)
-            .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, config.timeout)
-            .handler(ProxyChannelInitializer(proxyData))
-            .connect(InetSocketAddress(endpoint.ip, endpoint.port))
-            .channel().closeFuture().awaitUninterruptibly(awaitTime)
+```json
+{
+  "protocol": "socks5",
+  "username": null,
+  "password": null,
+  "host": "1.2.3.4",
+  "port": 1080,
+  "timeout": 0.14,
+  "exit_ip": "1.2.3.4",
+  "asn": {
+    "autonomous_system_number": 12345,
+    "autonomous_system_organization": "Example Networks"
+  },
+  "geolocation": {
+    "country": { "iso_code": "US", "names": { "en": "United States" } },
+    "city": { "names": { "en": "Chicago" } },
+    "location": {
+      "latitude": 41.85,
+      "longitude": -87.65,
+      "time_zone": "America/Chicago"
     }
+  }
+}
 ```
 
-## 🕵️Proxy Detection, Risk & Geolocation
+- `timeout` is how long the whole check took, in seconds: connecting, sending the request and receiving the full response. The fastest-first order follows it.
+- `exit_ip` is the address the target site saw. When it differs from `host`, the proxy forwards traffic through another machine.
+- `asn` and `geolocation` describe `exit_ip`. They follow the GeoLite ASN and City records, shortened above: fields with no data are left out, and names are English only. The [proxy-scraper-checker README](https://github.com/monosans/proxy-scraper-checker#output) documents the full shape.
 
-###### Proxy Detection/Risk is provided by [ProxyCheck.io - API](https://proxycheck.io/)
+## Read this before using them
 
-###### Geolocation is provided by [GeoLite2 country database](https://www.maxmind.com)
+These are open proxies collected from public sources. Whoever runs one can see, log and change everything that passes through it.
 
-<img src="https://user-images.githubusercontent.com/26250917/219546484-78aed231-c28f-4d0a-8fb5-a0dd22cf8bc1.png" width="75%">
+- Never send passwords, tokens or personal data through them.
+- Use HTTPS, so the operator can neither read nor rewrite your traffic.
+- Expect them to die. A proxy that worked at the top of the hour may be gone by the next update, so download the list again instead of keeping an old copy.
 
+If you need proxies you can rely on, use a paid provider.
 
-## 📝Proxy Formatting
+## Run it yourself
 
-These proxies are scraped from various sources ([ProxyScraper](https://github.com/jetkai/proxy-scraper)) & I compile this data using my [ProxyBuilder](https://github.com/jetkai/proxy-builder-2) application. 
+[proxy-scraper-checker](https://github.com/monosans/proxy-scraper-checker) builds the same kind of list from your own sources, checks it against your own URL and runs on your own schedule. It is a single binary for Windows, Linux, macOS and Android, and also a Docker image.
 
-Proxies are sorted from lowest to highest 0-255 & duplicated proxies are removed — the only exception is if an IP has a different port open, which is also a working proxy tunnel <**Less than 1% of the total proxies at the time of testing**>.
+## Support the project
 
-```IP:Port -> 1.0.132.249:4153```
+Star the repository so more people can find it. To sponsor the project and get your name listed here, [message me on Telegram](https://t.me/monosans).
 
-## ✔Compatability
+## License
 
-These proxies should work for any application that can establish an HTTP, HTTPS, SOCKS4 or SOCKS5 connection. Such as, an application that has proxy support (FireFox, Chrome), or as an example, these Java Apps below. 
+The proxy lists are available under the [MIT License](LICENSE).
 
-- [JaySyiPker](https://github.com/JayArrowz/JaySyiPker)
-- [Bruteforce-RSPS](https://github.com/jetkai/Bruteforce-RSPS)
-- [718 Cheat Client (Final)](https://github.com/jetkai/718-Cheat-Client-Final)
+The `asn` and `geolocation` fields of the JSON files are GeoLite Data created by MaxMind, available from <https://www.maxmind.com>. They are licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-sa/4.0/), as the [GeoLite End User License Agreement](https://www.maxmind.com/en/geolite2/eula) provides. If you reuse them, credit MaxMind and share them under the same license.
 
----
+_This product includes GeoLite Data created by MaxMind, available from <https://www.maxmind.com>._
 
-# [SAMPLE PROXIES] - [April 15 2023 | 02:50:08]
-
-### Proxy Statistics:
-- _Online Proxies (By Protocol):_
-   - **SOCKS4** -> 1572
-   - **SOCKS5** -> 347
-   - **HTTP** -> 1721
-   - **HTTPS** -> 2086
-
-- _Proxies (Total):_
-   - **Online Proxies (SOCKS4/5 + HTTP/S)** -> 4232
-   - **Unique Online Proxies** -> 4232
-   - **Unique Online/Offline Proxies (Archive)** -> 48469
-
-## [SOCKS4 (1572/4232)](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-socks4.txt)
-```yaml
-1.0.136.16:4153
-1.0.136.99:4145
-1.4.148.10:4145
-1.4.195.114:4145
-1.9.164.242:35471
-1.20.95.95:5678
-1.20.137.82:32241
-1.20.227.66:4145
-1.20.235.153:5678
-1.120.134.30:5678
-1.179.148.9:36476
-1.179.151.165:31948
-3.141.13.98:5678
-5.8.18.244:993
-5.34.74.234:5678
-5.44.254.40:4145
-5.58.47.25:3629
-5.135.1.146:25275
-5.178.204.235:2082
-5.178.217.227:31019
-5.188.64.79:5678
-8.17.28.139:39593
-8.39.228.35:39593
-8.42.68.197:39593
-8.42.68.249:39593
-8.210.76.150:27832
-8.210.200.44:5555
-12.11.59.114:1080
-12.131.183.66:30504
-12.158.87.26:39593
-```
-
-## [SOCKS5 (347/4232)](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-socks5.txt)
-```yaml
-1.12.55.136:2080
-1.180.0.162:7302
-1.180.49.222:7302
-5.8.18.244:993
-5.56.124.176:8192
-5.135.1.146:25275
-5.189.159.215:59166
-8.142.3.145:3306
-8.210.76.150:27832
-8.210.253.223:53854
-8.218.160.143:1080
-18.163.25.217:8080
-23.253.253.26:59166
-24.249.199.4:4145
-24.249.199.12:4145
-31.41.90.142:1080
-31.43.203.100:1080
-31.202.25.190:3128
-34.79.91.3:59040
-37.44.238.2:54140
-37.192.118.80:1080
-37.230.114.48:1081
-39.170.85.129:7302
-42.193.23.91:7890
-43.132.238.17:24018
-44.202.62.60:8088
-44.202.243.108:8088
-45.32.114.246:8081
-45.76.32.8:1080
-45.233.85.205:1080
-```
-
-## [HTTP (1721/4232)](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-http.txt)
-```yaml
-1.0.205.87:8080
-1.1.189.58:8080
-1.1.220.63:8080
-1.4.214.178:8080
-1.9.83.210:1337
-1.10.141.115:8080
-1.20.225.123:8080
-1.85.52.250:9797
-1.179.144.41:8080
-1.179.148.9:36476
-2.58.217.1:8080
-3.20.236.208:49205
-3.89.73.90:8118
-3.215.177.148:49205
-4.16.68.158:443
-5.9.118.41:8889
-5.56.92.25:8090
-5.104.174.199:23500
-5.160.175.226:8383
-5.187.9.10:8080
-8.219.115.145:3128
-8.242.190.119:999
-8.242.205.41:9991
-12.36.95.132:8080
-12.88.29.66:9080
-14.102.51.185:8080
-14.139.57.195:23500
-14.161.26.100:8080
-14.161.31.192:53281
-14.161.33.150:8080
-```
-
-## [HTTPS (2086/4232)](https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-https.txt)
-```yaml
-1.0.171.213:8080
-1.0.205.87:8080
-1.1.189.58:8080
-1.1.220.63:8080
-1.9.83.210:1337
-1.10.141.115:8080
-1.20.207.99:8080
-1.20.225.123:8080
-1.85.52.250:9797
-1.179.144.41:8080
-1.179.148.9:36476
-2.58.217.1:8080
-2.138.28.204:3128
-3.20.236.208:49205
-3.94.253.49:8118
-3.215.177.148:49205
-4.16.68.158:443
-5.8.53.7:18081
-5.9.180.204:8080
-5.54.186.76:8080
-5.75.144.136:8080
-5.78.40.148:8080
-5.78.42.62:50001
-5.78.42.170:8080
-5.78.45.181:8080
-5.78.65.102:8080
-5.78.65.154:8080
-5.78.66.187:8080
-5.78.67.98:8080
-5.78.74.216:8080
-```
-
-## [ARCHIVE (4232/48469)](https://raw.githubusercontent.com/jetkai/proxy-list/main/archive/txt/proxies.txt)
-```yaml
-1.0.132.249:4153
-1.0.133.89:4153
-1.0.133.100:51327
-1.0.136.16:4153
-1.0.136.28:4145
-1.0.136.49:4145
-1.0.136.99:4145
-1.0.136.138:4145
-1.0.136.221:4145
-1.0.137.61:4153
-1.0.141.70:8080
-1.0.141.132:8080
-1.0.144.43:4145
-1.0.146.166:4145
-1.0.150.180:4145
-1.0.153.37:4145
-1.0.157.96:4153
-1.0.160.29:4145
-1.0.160.38:4145
-1.0.161.47:4145
-1.0.161.232:4145
-1.0.162.225:4153
-1.0.163.158:4145
-1.0.170.50:80
-1.0.171.213:8080
-1.0.205.87:8080
-1.0.208.68:4145
-1.0.208.108:4145
-1.0.208.111:4145
-1.0.208.131:4145
-```
-
-
-
-Thx Co Pure Gs - Sort Meister! 💟
 66.252.54.34:1080
